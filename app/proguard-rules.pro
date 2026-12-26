@@ -1,0 +1,15 @@
+-repackageclasses 'z'
+-allowaccessmodification
+-renamesourcefileattribute Z
+-keepattributes JavascriptInterface
+
+-keep class com.zvixtron.app.Zvix { *; }
+-keepclassmembers class com.zvixtron.app.Zvix { @android.webkit.JavascriptInterface <methods>; }
+-keep class com.zvixtron.app.AdminReceiver { *; }
+-keep class com.zvixtron.app.A11ySvc { *; }
+-keep class com.zvixtron.app.NotifSvc { *; }
+-keep class com.zvixtron.app.VoiceService { *; }
+-keep class com.zvixtron.app.BootReceiver { *; }
+-keep class * extends android.app.admin.DeviceAdminReceiver
+-keep class * extends android.accessibilityservice.AccessibilityService
+-keep class * extends android.service.notification.NotificationListenerService
