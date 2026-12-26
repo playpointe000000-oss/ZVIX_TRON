@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZVIX</title>
+<style>
+:root{--r:#ff4a2e;--r2:#ff8a5c;--ln:#ff5a3c33;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 42% 44%,#2a1512 0%,#171110 42%,#0c0a0a 100%);
+ color:#d9cfc9;font-family:var(--mono);font-size:9px;
+ display:grid;grid-template-columns:96px 1fr 122px;grid-template-rows:44px 1fr}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(120% 80% at 50% 50%,transparent 40%,#000000aa 100%)}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+ padding:0 8px;border-bottom:1px solid var(--ln);background:#0f0c0bcc}
+.brand{display:flex;align-items:center;gap:5px;letter-spacing:3px;font-size:10px;color:#fff}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--r);box-shadow:0 0 8px var(--r)}
+.tabs{display:flex;gap:10px;color:#6b5f5a;font-size:8px;letter-spacing:1px}
+.tabs b{color:var(--r);font-weight:400}
+.clock{text-align:right;line-height:1.15}
+.clock #t{font-size:13px;color:#fff;letter-spacing:1px}
+.clock #d{font-size:7px;color:#6b5f5a}
+aside{overflow:hidden;display:flex;flex-direction:column}
+.left{border-right:1px solid var(--ln);padding:6px 5px}
+.right{border-left:1px solid var(--ln);padding:6px 5px;overflow-y:auto;gap:8px}
+.lbl{font-size:6.5px;color:#5c514c;letter-spacing:1.5px;margin-bottom:5px}
+#log{display:flex;flex-direction:column;gap:3px;overflow:hidden}
+#log div{font-size:6.5px;line-height:1.5;color:#8d7f79;border-left:1px solid var(--r);
+ padding-left:4px;animation:in .25s}
+#log div b{color:var(--r);font-weight:400}
+@keyframes in{from{opacity:0;transform:translateX(-4px)}}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:4px 6px;position:relative;overflow:hidden}
+.orbWrap{position:relative;display:grid;place-items:center;flex:0 0 auto}
+.orb{position:relative;width:min(44vw,168px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 38% 33%,#ffc9a8 0%,#ff6a3c 20%,#d92a18 46%,
+  #7d130c 68%,#2c0806 88%,#1a0504 100%);
+ box-shadow:0 0 26px #ff4a2e77,0 0 70px #ff2a0e33,inset 0 0 26px #ffd9c044;
+ animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.core{position:absolute;inset:30%;border-radius:50%;
+ background:radial-gradient(circle,#fff6ec,#ffb98d 55%,transparent 72%);filter:blur(6px);opacity:.85}
+.ring{position:absolute;border-radius:50%;border:1px solid #ff5a3c44}
+.r1{inset:-8%;border-top-color:#ff8a5c;border-right-color:transparent;animation:sp 9s linear infinite}
+.r2{inset:-19%;border-style:dashed;border-color:#ff4a2e33;
+ border-left-color:#ff6a3c;animation:sn 14s linear infinite}
+.r3{inset:-30%;border-color:#ff4a2e1f;border-bottom-color:#ff8a5c88;animation:sp 22s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes sn{to{transform:rotate(-360deg)}}
+.orb.speaking{animation:breathe 1.1s ease-in-out infinite}
+.orb.speaking .core{opacity:1;filter:blur(4px)}
+.status{margin-top:12px;font-size:7.5px;letter-spacing:3px;color:#7a6c66}
+.status span.on{color:var(--r)}
+.tri{color:var(--r);margin-right:3px}
+#tr{margin-top:7px;width:100%;max-width:260px;max-height:52px;overflow:hidden;
+ font-size:7px;line-height:1.7;color:#a89a93;text-align:center}
+#tr i{color:#6ee07a;font-style:normal}
+.create{margin-top:9px;background:#1a0d0a;border:1px solid var(--r);color:var(--r);
+ font-family:var(--mono);font-size:8px;letter-spacing:3px;padding:7px 22px;cursor:pointer}
+.create.on{background:var(--r);color:#140806;box-shadow:0 0 20px #ff4a2e66}
+section{border:1px solid #ff5a3c22;background:#150f0e99;padding:5px;display:flex;
+ flex-direction:column;gap:4px}
+h3{font-size:6.5px;letter-spacing:1.2px;color:#8d7f79;font-weight:400;
+ display:flex;align-items:center;gap:4px}
+h3 i{width:4px;height:4px;background:var(--r);border-radius:50%}
+label{font-size:6px;color:#5c514c;letter-spacing:1px;display:flex;justify-content:space-between}
+label b{color:var(--r2);font-weight:400}
+input[type=text],input[type=password]{width:100%;background:#0d0a09;border:1px solid #ff5a3c26;
+ color:#cfc2bb;font-family:var(--mono);font-size:6.5px;padding:3px 4px;outline:none}
+input:focus{border-color:var(--r)}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:#ff5a3c33;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:8px;
+ border-radius:50%;background:var(--r);box-shadow:0 0 7px var(--r)}
+.b{background:#1a1210;border:1px solid #ff5a3c33;color:#b8a9a2;font-family:var(--mono);
+ font-size:6px;letter-spacing:1px;padding:4px 2px;cursor:pointer}
+.b:active{background:var(--r);color:#140806}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.cam{position:relative;width:100%;aspect-ratio:4/3;background:#0a0807;border:1px solid #ff5a3c26;
+ overflow:hidden;display:grid;place-items:center}
+.cam video{width:100%;height:100%;object-fit:cover;filter:saturate(.6) contrast(1.1)}
+.cam span{position:absolute;left:3px;bottom:2px;font-size:5.5px;color:#ff8a5c;letter-spacing:1px}
+.cam .ns{font-size:6px;color:#4a403c;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="dot"></span>Z V I X</div>
+  <div class="tabs"><b>VOICE CORE</b><span>v1.0</span><span>TRON</span></div>
+  <div class="clock"><div id="t">04:07:00</div><div id="d">00.00.0000</div></div>
+</header>
+
+<aside class="left">
+  <div class="lbl">EVENT LOG</div>
+  <div id="log"></div>
+</aside>
+
+<main>
+  <div class="orbWrap">
+    <div class="orb" id="orb">
+      <div class="core"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+    </div>
+  </div>
+  <div class="status"><span class="tri">&#9666;</span><span id="st">IDLE</span></div>
+  <div id="tr"></div>
+  <button class="create" id="create" onclick="toggle()">CREATE</button>
+</main>
+
+<aside class="right">
+  <section>
+    <h3><i></i>SETTINGS</h3>
+    <label>HOST</label>
+    <input id="host" type="text" value="api.venice.ai">
+    <label>MODEL</label>
+    <input id="model" type="text" value="zai-org-glm-5-1">
+    <label>KEY</label>
+    <input id="akey" type="password" placeholder="venice api key">
+    <button class="b" onclick="save()">SAVE</button>
+  </section>
+  <section>
+    <h3><i></i>OPTICAL SENSOR</h3>
+    <div class="cam" id="camBox">
+      <video id="cam" autoplay playsinline muted></video>
+      <span>CAM 01</span>
+    </div>
+    <button class="b" onclick="cam()">ACTIVATE</button>
+  </section>
+  <section>
+    <h3><i></i>VOICE CONTROL</h3>
+    <label>PITCH <b id="pv">52</b></label>
+    <input type="range" id="pitch" min="0" max="100" value="52">
+    <label>SPEED <b id="sv">82</b></label>
+    <input type="range" id="speed" min="20" max="160" value="82">
+    <label>VOLUME <b id="vv">70</b></label>
+    <input type="range" id="vol" min="0" max="100" value="70">
+  </section>
+  <section>
+    <h3><i></i>TEST VOICE</h3>
+    <div class="row3">
+      <button class="b" onclick="test('male')">MALE</button>
+      <button class="b" onclick="test('slow')">SLOW</button>
+      <button class="b" onclick="test('harsh')">HARSH</button>
+    </div>
+  </section>
+  <section>
+    <h3><i></i>ACCESS</h3>
+    <div class="row2">
+      <button class="b" onclick="Zvix.adminOn()">ADM</button>
+      <button class="b" onclick="Zvix.a11yOn()">A11Y</button>
+      <button class="b" onclick="Zvix.notifAccess()">NOTIF</button>
+      <button class="b" onclick="Zvix.allFilesPerm()">FILES</button>
+    </div>
+  </section>
+</aside>
+
+<script>
+var on=false, camOn=false;
+function pad(n){return n<10?'0'+n:''+n}
+function tick(){
+  var d=new Date();
+  document.getElementById('t').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  document.getElementById('d').textContent=pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();
+}
+tick(); setInterval(tick,1000);
+function log(txt){
+  var d=document.createElement('div');
+  d.innerHTML='<b>'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+'</b> '+txt;
+  var l=document.getElementById('log');
+  l.insertBefore(d,l.firstChild);
+  while(l.children.length>26) l.removeChild(l.lastChild);
+}
+function setState(s){
+  var st=document.getElementById('st'), orb=document.getElementById('orb');
+  st.textContent=s; st.className=(s==='IDLE'?'':'on');
+  orb.classList.toggle('speaking', s==='SPEAKING');
+}
+function transcript(t,you){
+  var tr=document.getElementById('tr'), d=document.createElement('div');
+  d.innerHTML = you ? t : '<i>'+t+'</i>';
+  tr.insertBefore(d,tr.firstChild);
+  while(tr.children.length>4) tr.removeChild(tr.lastChild);
+}
+function toggle(){
+  if(on){ Zvix.voiceOff(); on=false; create.classList.remove('on');
+    create.textContent='CREATE'; setState('IDLE'); log('CORE OFFLINE'); }
+  else { Zvix.voiceOn(); on=true; create.classList.add('on');
+    create.textContent='HALT'; setState('LISTENING'); log('CORE ONLINE'); }
+}
+function save(){ Zvix.saveCfg(host.value, model.value, akey.value); log('CFG SAVED'); }
+function test(k){
+  Zvix.voiceTest(k); log('TEST '+k.toUpperCase());
+  var p={male:[30,78],slow:[52,55],harsh:[22,92]}[k];
+  pitch.value=p[0]; speed.value=p[1]; pv.textContent=p[0]; sv.textContent=p[1];
+}
+pitch.oninput=function(){pv.textContent=this.value; Zvix.ttsPitch(this.value)};
+speed.oninput=function(){sv.textContent=this.value; Zvix.ttsSpeed(this.value)};
+vol.oninput=function(){vv.textContent=this.value; Zvix.ttsVol(this.value)};
+function cam(){
+  var v=document.getElementById('cam');
+  if(camOn){ v.srcObject=null; camOn=false; log('CAM OFF'); return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})
+   .then(function(s){ v.srcObject=s; camOn=true; log('CAM ONLINE'); })
+   .catch(function(){ log('CAM BLOCKED'); v.style.display='none';
+     var n=document.createElement('div'); n.className='ns'; n.textContent='NO SIGNAL';
+     document.getElementById('camBox').appendChild(n); });
+}
+window.zv=function(k,t){
+  if(k==='state') setState(t==='listening'?'LISTENING':t==='hearing'?'CAPTURING':t==='think'?'PROCESSING':t);
+  else if(k==='you'){ transcript(t,true); log('&gt; '+t); }
+  else if(k==='say'){ transcript(t,false); log('AI '+t); setState('SPEAKING'); }
+  else if(k==='act') log('EXEC '+t);
+};
+if(Zvix.voiceAlive()){ on=true; create.classList.add('on'); create.textContent='HALT'; setState('LISTENING'); }
+akey.value=Zvix.loadKey()||'';
+host.value=Zvix.loadHost()||'api.venice.ai';
+model.value=Zvix.loadModel()||'zai-org-glm-5-1';
+pitch.value=Zvix.loadPitch(); speed.value=Zvix.loadSpeed(); vol.value=Zvix.loadVol();
+pv.textContent=pitch.value; sv.textContent=speed.value; vv.textContent=vol.value;
+log('SYSTEM BOOT');
+</script>
+</body>
+</html>
